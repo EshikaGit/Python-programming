@@ -1,0 +1,11 @@
+# One service: the ETL environment built from the Containerfile, with the repo mounted at /work.
+# The Justfile calls this; `make` inside the container runs scripts/etl.py -> etl.db.
+services:
+  etl:
+    build:
+      context: .
+      dockerfile: Containerfile
+    volumes:
+      - .:/work
+    working_dir: /work
+    command: make all

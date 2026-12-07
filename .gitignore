@@ -1,0 +1,5 @@
+etl.db
+etl.db.wal
+.venv/
+__pycache__/
+*.pyc

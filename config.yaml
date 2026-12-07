@@ -1,0 +1,17 @@
+# Everything that determines the database lives here (plus schema.sql and data/curated/*.csv).
+pubmed:
+  # NCBI asks every client to identify itself. CHANGE the email to your own before the first live run.
+  tool: biobatt-etl
+  email: eshika.mahanty@ucf.edu
+  query: >-
+    (battery[tiab] OR batteries[tiab])
+    AND (implantable[tiab] OR bioresorbable[tiab] OR biodegradable[tiab] OR biocompatible[tiab]
+         OR wearable[tiab] OR epidermal[tiab])
+    AND (cytotoxicity[tiab] OR "cell viability"[tiab] OR biocompatibility[tiab] OR "ISO 10993"[tiab])
+  mindate: "2000/01/01"
+  maxdate: "2026/10/05"      # pinned so the same query keeps returning the same articles
+  retmax: 500
+
+paths:
+  raw_dir: data/raw/pubmed   # cached NCBI responses: commit these -> reruns are offline & identical
+  curated_dir: data/curated  # hand-extracted materials / measurements (CSV)
